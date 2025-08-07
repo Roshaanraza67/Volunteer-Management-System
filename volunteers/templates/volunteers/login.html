@@ -1,0 +1,49 @@
+{% extends "volunteers/base.html" %}
+{% load static %}
+
+{% block title %}Login - Volunteer Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'volunteers/css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="login-card">
+                    <div class="login-header">
+                        <h2><i class="fas fa-lock"></i> Administrator Login</h2>
+                        <p>Please enter your credentials to continue</p>
+                    </div>
+                    
+                    <form method="post" class="login-form">
+                        {% csrf_token %}
+                        
+                        <div class="form-group mb-3">
+                            <label for="{{ form.username.id_for_label }}">Username</label>
+                            {{ form.username }}
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <label for="{{ form.password.id_for_label }}">Password</label>
+                            {{ form.password }}
+                        </div>
+                        
+                        <div class="form-group d-grid">
+                            <button type="submit" class="btn login-btn">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="login-footer">
+                        <p>Only administrators can access the system</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

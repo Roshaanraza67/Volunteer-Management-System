@@ -1,0 +1,62 @@
+{% extends "volunteers/base.html" %}
+{% load static %}
+
+{% block title %}Create Event - Volunteer Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'volunteers/css/create_event.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="create-event-container">
+    <div class="container">
+        <div class="form-header">
+            <h1>Create New Event</h1>
+            <p>Schedule a new volunteer event</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.name.id_for_label }}">Event Name</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                            <div class="error-message">{{ form.name.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.date.id_for_label }}">Event Date</label>
+                            {{ form.date }}
+                            {% if form.date.errors %}
+                            <div class="error-message">{{ form.date.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.description.id_for_label }}">Description</label>
+                            {{ form.description }}
+                            {% if form.description.errors %}
+                            <div class="error-message">{{ form.description.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn submit-btn">
+                                <i class="fas fa-calendar-plus"></i> Create Event
+                            </button>
+                            <a href="{% url 'dashboard' %}" class="btn cancel-btn">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

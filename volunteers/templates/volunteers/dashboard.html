@@ -1,0 +1,98 @@
+{% extends "volunteers/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard - Volunteer Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'volunteers/css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Welcome, {{ user.username }}</h1>
+            <p>Manage your volunteers and events from this dashboard</p>
+        </div>
+        
+        <div class="row mb-5">
+            <div class="col-md-3 mb-4">
+                <div class="dashboard-card">
+                    <a href="{% url 'register_volunteer' %}">
+                        <div class="card-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3>Register Volunteer</h3>
+                        <p>Add new volunteers to events</p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="dashboard-card">
+                    <a href="{% url 'create_event' %}">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <h3>Create Event</h3>
+                        <p>Schedule new volunteer events</p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="dashboard-card">
+                    <a href="{% url 'all_volunteers' %}">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>All Volunteers</h3>
+                        <p>View all registered volunteers</p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="dashboard-card">
+                    <a href="{% url 'all_events' %}">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <h3>All Events</h3>
+                        <p>Manage your scheduled events</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-section">
+            <h2>Recent Volunteers</h2>
+            <div class="table-responsive">
+                {% if recent_volunteers %}
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Event</th>
+                            <th>Registered On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for volunteer in recent_volunteers %}
+                        <tr>
+                            <td>{{ volunteer.full_name }}</td>
+                            <td>{{ volunteer.email }}</td>
+                            <td>{{ volunteer.phone_number }}</td>
+                            <td>{{ volunteer.event.name }}</td>
+                            <td>{{ volunteer.created_at|date:"M d, Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="alert alert-info">No volunteers have been registered yet.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

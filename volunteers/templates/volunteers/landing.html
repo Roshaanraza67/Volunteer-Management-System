@@ -1,0 +1,109 @@
+{% extends "volunteers/base.html" %}
+{% load static %}
+
+{% block title %}Welcome - Volunteer Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'volunteers/css/landing.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="landing-container">
+    <div class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-text">
+                        <h1>Volunteer Management System</h1>
+                        <p>Empowering communities through organized volunteerism</p>
+                        <div class="cta-buttons">
+                            <a href="{% url 'login' %}" class="btn primary-btn">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <div class="image-container">
+                            <svg width="500" height="400" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <filter id="shadow">
+                                        <feDropShadow dx="0" dy="0" stdDeviation="20" flood-color="#7e57c2" flood-opacity="0.5"/>
+                                    </filter>
+                                </defs>
+                                
+                                <!-- Background shapes -->
+                                <circle cx="400" cy="300" r="200" fill="#f8bbd0" opacity="0.6"/>
+                                <circle cx="500" cy="250" r="150" fill="#dce775" opacity="0.4"/>
+                                <circle cx="300" cy="350" r="180" fill="#b39ddb" opacity="0.5"/>
+                                
+                                <!-- People silhouettes -->
+                                <g fill="#6a1b9a" opacity="0.8" filter="url(#shadow)">
+                                    <!-- Person 1 -->
+                                    <circle cx="350" cy="280" r="30"/>
+                                    <rect x="335" y="310" width="30" height="80" rx="10"/>
+                                    <rect x="320" y="340" width="20" height="60" rx="10" transform="rotate(30, 320, 340)"/>
+                                    <rect x="380" y="340" width="20" height="60" rx="10" transform="rotate(-30, 380, 340)"/>
+                                    
+                                    <!-- Person 2 -->
+                                    <circle cx="450" cy="320" r="30"/>
+                                    <rect x="435" y="350" width="30" height="80" rx="10"/>
+                                    <rect x="420" y="380" width="20" height="60" rx="10" transform="rotate(30, 420, 380)"/>
+                                    <rect x="480" y="380" width="20" height="60" rx="10" transform="rotate(-30, 480, 380)"/>
+                                    
+                                    <!-- Person 3 -->
+                                    <circle cx="250" cy="300" r="30"/>
+                                    <rect x="235" y="330" width="30" height="80" rx="10"/>
+                                    <rect x="220" y="360" width="20" height="60" rx="10" transform="rotate(30, 220, 360)"/>
+                                    <rect x="280" y="360" width="20" height="60" rx="10" transform="rotate(-30, 280, 360)"/>
+                                </g>
+                                
+                                <!-- Hearts -->
+                                <path d="M400,200 C425,150 475,175 450,225 L400,275 L350,225 C325,175 375,150 400,200 Z" fill="#e91e63" opacity="0.7"/>
+                                <path d="M500,180 C520,140 560,160 540,200 L500,240 L460,200 C440,160 480,140 500,180 Z" fill="#e91e63" opacity="0.5"/>
+                                <path d="M300,220 C315,190 345,210 330,240 L300,270 L270,240 C255,210 285,190 300,220 Z" fill="#e91e63" opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our System?</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Volunteer Management</h3>
+                        <p>Easily register and manage volunteers for your events.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Event Organization</h3>
+                        <p>Create and organize multiple events with ease.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Easy Tracking</h3>
+                        <p>Track volunteer participation across different events.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

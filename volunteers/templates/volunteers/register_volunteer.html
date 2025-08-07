@@ -1,0 +1,82 @@
+{% extends "volunteers/base.html" %}
+{% load static %}
+
+{% block title %}Register Volunteer - Volunteer Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'volunteers/css/register_volunteer.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="register-volunteer-container">
+    <div class="container">
+        <div class="form-header">
+            <h1>Register New Volunteer</h1>
+            <p>Add a new volunteer to your event</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.full_name.id_for_label }}">Full Name</label>
+                                {{ form.full_name }}
+                                {% if form.full_name.errors %}
+                                <div class="error-message">{{ form.full_name.errors }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.email.id_for_label }}">Email</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                <div class="error-message">{{ form.email.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.phone_number.id_for_label }}">Phone Number</label>
+                                {{ form.phone_number }}
+                                {% if form.phone_number.errors %}
+                                <div class="error-message">{{ form.phone_number.errors }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.event.id_for_label }}">Select Event</label>
+                                {{ form.event }}
+                                {% if form.event.errors %}
+                                <div class="error-message">{{ form.event.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.address.id_for_label }}">Address</label>
+                            {{ form.address }}
+                            {% if form.address.errors %}
+                            <div class="error-message">{{ form.address.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn submit-btn">
+                                <i class="fas fa-user-plus"></i> Register Volunteer
+                            </button>
+                            <a href="{% url 'dashboard' %}" class="btn cancel-btn">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

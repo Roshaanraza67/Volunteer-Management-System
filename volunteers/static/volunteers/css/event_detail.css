@@ -1,0 +1,273 @@
+/* Event Detail Page Specific CSS */
+
+.event-detail-container {
+    padding: 40px 0;
+}
+
+.event-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.event-header h1 {
+    font-size: 2.5rem;
+    color: var(--primary-dark);
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+/* Info Card */
+.info-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 15px;
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(156, 39, 176, 0.05) 0%, rgba(77, 182, 172, 0.05) 100%);
+    z-index: 0;
+}
+
+.card-header {
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    color: white;
+    padding: 15px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: white;
+}
+
+.card-body {
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Event Info */
+.event-info {
+    padding: 10px 0;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-label {
+    flex: 0 0 120px;
+    font-weight: 500;
+    color: var(--primary-dark);
+}
+
+.info-label i {
+    margin-right: 8px;
+    color: var(--primary-color);
+}
+
+.info-value {
+    flex: 1;
+    color: var(--neutral-dark);
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.action-btn {
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(156, 39, 176, 0.4);
+    color: white;
+}
+
+.secondary-btn {
+    background: var(--neutral-light);
+    color: var(--neutral-dark);
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.secondary-btn:hover {
+    background: #e0e0e0;
+    transform: translateY(-3px);
+}
+
+/* Description Card */
+.description-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 15px;
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.description-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(233, 30, 99, 0.05) 0%, rgba(156, 39, 176, 0.05) 100%);
+    z-index: 0;
+}
+
+.description-card .card-header {
+    background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+}
+
+.description-card .card-body p {
+    margin-bottom: 0;
+    line-height: 1.6;
+    color: var(--neutral-dark);
+}
+
+/* Volunteers Card */
+.volunteers-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 15px;
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+    position: relative;
+}
+
+.volunteers-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(77, 182, 172, 0.05) 0%, rgba(233, 30, 99, 0.05) 100%);
+    z-index: 0;
+}
+
+.volunteers-card .card-header {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+}
+
+/* Table styling overrides */
+.volunteers-card .table {
+    background-color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0;
+}
+
+.volunteers-card .table thead th {
+    background-color: var(--primary-light);
+}
+
+/* Empty volunteers */
+.empty-volunteers {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.empty-volunteers p {
+    margin-bottom: 20px;
+    color: var(--neutral-medium);
+}
+
+.action-link {
+    display: inline-block;
+    color: var(--primary-color);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.action-link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* Responsive styles */
+@media (max-width: 992px) {
+    .event-header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .card-header h2 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .event-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .card-header h2 {
+        font-size: 1.2rem;
+    }
+    
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .info-label {
+        margin-bottom: 5px;
+    }
+}
+
+@media (max-width: 576px) {
+    .event-header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .card-body {
+        padding: 15px;
+    }
+}

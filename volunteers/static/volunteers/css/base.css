@@ -1,0 +1,231 @@
+/* Base CSS File - Shared styles across all pages */
+
+:root {
+    /* Color palette - soft tones, no blue */
+    --primary-color: #9c27b0;     /* Purple */
+    --primary-light: #d05ce3;
+    --primary-dark: #6a0080;
+    --secondary-color: #4db6ac;   /* Teal */
+    --accent-color: #e91e63;      /* Pink */
+    --neutral-dark: #424242;      /* Dark gray */
+    --neutral-medium: #757575;    /* Medium gray */
+    --neutral-light: #f5f5f5;     /* Light gray */
+    --success-color: #4caf50;     /* Green */
+    --danger-color: #f44336;      /* Red */
+    --warning-color: #ff9800;     /* Orange */
+    --info-color: #009688;        /* Teal */
+    
+    /* Glassmorphism variables */
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    --glass-blur: blur(8px);
+    
+    /* Neumorphism variables */
+    --neumo-bg: #f0f0f0;
+    --neumo-shadow-light: 5px 5px 10px rgba(166, 166, 166, 0.8);
+    --neumo-shadow-dark: -5px -5px 10px rgba(255, 255, 255, 0.8);
+    --neumo-border-radius: 15px;
+}
+
+/* Base styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+    color: var(--neutral-dark);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* Navbar styling */
+.navbar {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+}
+
+.navbar-brand i {
+    color: var(--accent-color);
+    margin-right: 5px;
+}
+
+.nav-link {
+    color: var(--neutral-dark);
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    background-color: rgba(156, 39, 176, 0.1);
+    color: var(--primary-color);
+}
+
+/* Footer styling */
+footer {
+    background-color: var(--neutral-light);
+    color: var(--neutral-medium);
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+/* Alert messages */
+.alert {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.alert-success {
+    background-color: rgba(76, 175, 80, 0.2);
+    color: var(--success-color);
+    border-left: 5px solid var(--success-color);
+}
+
+.alert-danger {
+    background-color: rgba(244, 67, 54, 0.2);
+    color: var(--danger-color);
+    border-left: 5px solid var(--danger-color);
+}
+
+.alert-warning {
+    background-color: rgba(255, 152, 0, 0.2);
+    color: var(--warning-color);
+    border-left: 5px solid var(--warning-color);
+}
+
+.alert-info {
+    background-color: rgba(0, 150, 136, 0.2);
+    color: var(--info-color);
+    border-left: 5px solid var(--info-color);
+}
+
+/* Button styles */
+.btn {
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn i {
+    margin-right: 5px;
+}
+
+.btn-primary, .primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover, .primary-btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(156, 39, 176, 0.3);
+}
+
+.btn-secondary, .secondary-btn {
+    background-color: var(--neutral-light);
+    color: var(--neutral-dark);
+}
+
+.btn-secondary:hover, .secondary-btn:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Form controls */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.2);
+}
+
+label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--neutral-dark);
+}
+
+.error-message {
+    color: var(--danger-color);
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+/* Table styles */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.table thead {
+    background-color: var(--primary-light);
+    color: white;
+}
+
+.table thead th {
+    border: none;
+    padding: 15px;
+    font-weight: 600;
+}
+
+.table tbody td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(156, 39, 176, 0.05);
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}

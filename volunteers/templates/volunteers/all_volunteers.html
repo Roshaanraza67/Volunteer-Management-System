@@ -1,0 +1,82 @@
+{% extends "volunteers/base.html" %}
+{% load static %}
+
+{% block title %}All Volunteers - Volunteer Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'volunteers/css/all_volunteers.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="all-volunteers-container">
+    <div class="container">
+        <div class="page-header">
+            <h1>All Volunteers</h1>
+            <p>View and manage all registered volunteers</p>
+        </div>
+        
+        <div class="action-bar">
+            <a href="{% url 'register_volunteer' %}" class="btn action-btn">
+                <i class="fas fa-user-plus"></i> Register New Volunteer
+            </a>
+        </div>
+        
+        <div class="volunteer-list">
+            {% if volunteers %}
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone Number</th>
+                            <th>Address</th>
+                            <th>Event</th>
+                            <th>Registered On</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for volunteer in volunteers %}
+                        <tr>
+                            <td>{{ volunteer.full_name }}</td>
+                            <td>{{ volunteer.email }}</td>
+                            <td>{{ volunteer.phone_number }}</td>
+                            <td>{{ volunteer.address }}</td>
+                            <td>
+                                <a href="{% url 'event_detail' volunteer.event.id %}">
+                                    {{ volunteer.event.name }}
+                                </a>
+                            </td>
+                            <td>{{ volunteer.created_at|date:"M d, Y" }}</td>
+                            <td>
+                                <form method="post" style="display:inline;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="volunteer_id" value="{{ volunteer.id }}">
+                                    <button type="submit" name="delete_volunteer" class="btn btn-danger btn-sm" style="padding: 4px 8px;font-size: 0.875rem;"
+                                            onclick="return confirm('Are you sure you want to delete this volunteer?');">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fas fa-users-slash"></i>
+                </div>
+                <h3>No Volunteers Yet</h3>
+                <p>Start by registering volunteers for your events.</p>
+                <a href="{% url 'register_volunteer' %}" class="btn action-btn">
+                    <i class="fas fa-user-plus"></i> Register Volunteer
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
